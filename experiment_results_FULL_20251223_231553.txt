@@ -1,0 +1,58 @@
+2025-12-23 23:15:53,549 - === 实验开始 (全量数据版) ===
+2025-12-23 23:15:53,549 - 使用设备: cuda
+2025-12-23 23:15:53,678 - 正在加载源域数据 (Medical): TASK.csv
+2025-12-23 23:15:53,750 - 成功加载 1000 条医药数据 (ALL)
+2025-12-23 23:15:53,776 - 正在加载目标域数据 (BBC): /mnt/BBC News Summary
+2025-12-23 23:15:54,711 -   - business: 加载了 510 篇
+2025-12-23 23:15:55,441 -   - entertainment: 加载了 386 篇
+2025-12-23 23:15:56,190 -   - politics: 加载了 417 篇
+2025-12-23 23:15:57,158 -   - sport: 加载了 511 篇
+2025-12-23 23:15:57,896 -   - tech: 加载了 401 篇
+2025-12-23 23:15:57,896 - BBC 测试集共加载 2225 条数据 (FULL SET)
+2025-12-23 23:15:57,954 - 正在进行数据预处理 (Tokenization)...
+2025-12-23 23:16:02,067 - 
+==================================================
+2025-12-23 23:16:02,067 - 阶段 1: Baseline Evaluation (Raw T5)
+2025-12-23 23:16:02,067 - 正在评估 2225 条 BBC 数据，请耐心等待...
+2025-12-23 23:16:02,068 - ==================================================
+2025-12-23 23:16:39,820 - Using default tokenizer.
+2025-12-23 23:16:49,696 - Baseline ROUGE Scores: {'eval_loss': 2.940777540206909, 'eval_model_preparation_time': 0.003, 'eval_rouge1': 18.0669, 'eval_rouge2': 9.6765, 'eval_rougeL': 15.3226, 'eval_rougeLsum': 15.3005, 'eval_runtime': 46.4154, 'eval_samples_per_second': 47.937, 'eval_steps_per_second': 3.016}
+2025-12-23 23:16:49,716 - 
+==================================================
+2025-12-23 23:16:49,716 - 阶段 2: Transfer Learning
+2025-12-23 23:16:49,717 - ==================================================
+2025-12-23 23:16:50,769 - 开始迁移训练...
+2025-12-23 23:16:58,170 - Using default tokenizer.
+2025-12-23 23:17:05,248 - Using default tokenizer.
+2025-12-23 23:17:23,098 - Using default tokenizer.
+2025-12-23 23:17:23,340 - 
+正在使用微调后的模型评估全量 BBC 数据 (这可能需要几分钟)...
+2025-12-23 23:17:59,131 - Using default tokenizer.
+2025-12-23 23:18:09,201 - Transfer Model ROUGE Scores: {'eval_loss': 3.285731792449951, 'eval_rouge1': 18.4347, 'eval_rouge2': 11.25, 'eval_rougeL': 15.5769, 'eval_rougeLsum': 15.5776, 'eval_runtime': 45.8589, 'eval_samples_per_second': 48.518, 'eval_steps_per_second': 3.053, 'epoch': 3.0}
+2025-12-23 23:18:09,202 - 
+==================================================
+2025-12-23 23:18:09,202 - 最终实验结果对比 (全量数据)
+2025-12-23 23:18:09,202 - --------------------------------------------------
+2025-12-23 23:18:09,202 - Metric          | Baseline   | Transfer   | Diff      
+2025-12-23 23:18:09,202 - eval_rouge1     | 18.0669    | 18.4347    | +0.3678
+2025-12-23 23:18:09,202 - eval_rouge2     | 9.6765     | 11.25      | +1.5735
+2025-12-23 23:18:09,203 - eval_rougeL     | 15.3226    | 15.5769    | +0.2543
+2025-12-23 23:18:09,203 - 
+=== Case Studies ===
+2025-12-23 23:18:09,750 - 
+[Random Case ID 456]
+2025-12-23 23:18:09,750 - Input: Germany calls for EU reform  German Chancellor Gerhard Schroeder has called for radical reform of the EU's stability pact to grant countrie...
+2025-12-23 23:18:09,750 - Gold : Mr Schroeder also called for heads of government to play a larger role in shaping reforms to the pact.Mr Schroeder said existing fiscal rules should be loosened to allow countries to run deficits above the current 3% limit if they met certain criteria.Mr Schroeder - a staunch supporter of the pact when it was set up in the 1990s - said exemptions were now needed to take into account the cost of domestic reform programmes and changing economic conditions.Mr Schroeder's intervention comes ahead of a meeting of the 12 Eurozone finance ministers on Monday to discuss the pact.Writing in the Financial Times, Mr Schroeder also said heads of government should have a greater say in reforms.Deficits should be allowed to rise above 3%, Mr Schroeder argued, if countries meet several "mandatory criteria".German Chancellor Gerhard Schroeder has called for radical reform of the EU's stability pact to grant countries more flexibility over their budget deficits.
+2025-12-23 23:18:09,751 - Pred : Germany calls for EU reform German Chancellor Gerhard Schroeder has called for radical reform of the EU's stability pact to grant countries more flexibility over their budget deficits
+2025-12-23 23:18:10,227 - 
+[Random Case ID 102]
+2025-12-23 23:18:10,227 - Input: US insurer Marsh cuts 2,500 jobs  Up to 2,500 jobs are to go at US insurance broker Marsh & McLennan in a shake up following bigger-than-ex...
+2025-12-23 23:18:10,227 - Gold : "Clearly 2004 was the most difficult year in MMC's financial history," Marsh chief executive Michael Cherkasky said.Marsh did not say when the move would take place, but said it had signed a letter of intent.An ongoing restructuring drive at the group also led to a $337m hit in the fourth quarter, the world's biggest insurer said.The insurer said the cuts were part of a cost-cutting drive, aimed at saving millions of dollars.In an effort to reform its business practises, Marsh said it has already introduced new leadership, new compliance procedures and new ways of dealing with customers.As part of its efforts to cut costs, the company said it was halving its dividend payment to 17 cents a shares from 34 cents, a move which should enable it to save $360m.Under the settlement announced in January, Marsh took a pre-tax charge of $618m in the October-to-December quarter, on top of the $232m charge from the previous quarter.Marsh posted a $676m (Â£352m) loss for the last three months of 2004, against a $375m (Â£195.3m) profit a year before.
+2025-12-23 23:18:10,228 - Pred : US insurer Marsh cuts 2,500 jobs Up to 2,500 jobs are to go at US insurance broker Marsh & McLennan in a shake up following bigger-than-expected losses
+2025-12-23 23:18:10,569 - 
+[Random Case ID 1126]
+2025-12-23 23:18:10,569 - Input: Woolf murder sentence rethink  Plans to give murderers lighter sentences if they plead guilty have been watered down.  There was an outcry ...
+2025-12-23 23:18:10,569 - Gold : In revised proposals from the Sentencing Guidelines Council (SGC), the section on murder said possible reductions would have to be "weighed carefully" by a judge so they did not lead to "an inappropriately short sentence".The guidelines were to recognise the need to spare victims and witnesses the trauma of going to court where possible, by allowing lighter sentences for guilty pleas and co-operation, he said.Director of Public Prosecutions, Ken Macdonald QC, who sits on the SGC, said the principle of discounting sentences to offenders for early guilty pleas is set down by parliament.Where it was appropriate to reduce the minimum term having regard to a plea of guilty, the maximum reduction would be one sixth, and should never exceed five years, it said.At the time Lord Woolf, the Lord Chief Justice, had said the one third reduction would only be in extraordinary circumstances - for example, if people gave themselves up before their crime had even been detected."What the new guideline on reduced sentences for guilty pleas does is increase the chances of convicting the guilty by bringing clarity to this process.
+2025-12-23 23:18:10,569 - Pred : Woolf murder sentence rethink Plans to give murderers lighter sentences if they plead guilty have been watered down
+2025-12-23 23:18:10,570 - 
+实验结束。详细报告已保存至: experiment_results_FULL_20251223_231553.txt
