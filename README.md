@@ -2,7 +2,7 @@
 # Cross-Domain Abstractive Summarization via Feature Representation Transfer
 
 **Author:** Zhu Feng  
-**Institute:** School of Statistics (ID: 2022201611)
+**Institute:** School of Statistics
 
 ## Project Overview
 This project investigates the efficacy of **Transfer Learning** in Abstractive Text Summarization. specifically focusing on transferring knowledge from a structured **Medical domain** (Pharmaceutical texts) to a general **News domain** (BBC News).
